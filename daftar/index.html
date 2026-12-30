@@ -54,6 +54,7 @@ input.in:focus,select.in:focus{outline:2px solid #0D4C99;outline-offset:0;border
 .consent input{margin-top:3px;width:20px;height:20px;accent-color:#0D4C99;flex:0 0 20px}
 button.go{height:52px;border:0;border-radius:12px;background:#093466;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;width:100%}
 button.go:disabled{opacity:.6}
+.trust{text-align:center;font-size:12.5px;color:#093466;background:#ECF4FA;border-radius:10px;padding:10px 12px;margin:4px 0 0}
 .foot{text-align:center;font-size:12.5px;color:#5b6472;padding:6px 0 24px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .alert{background:#fde8e6;color:#8a1c14;border-radius:10px;padding:10px 12px;font-size:13.5px;display:none}
@@ -171,6 +172,7 @@ button.save{height:44px;border:1px solid #0D4C99;border-radius:10px;background:#
       </div>
       </div>
     </form>
+    <p class="trust">Zakat dibayar terus kepada MAIPs melalui potongan gaji, Digital MAIPs atau kaunter MAIPs. Zakat App tidak menerima wang zakat dan tidak akan meminta sebarang bayaran.</p>
     <div class="foot">Ada masalah?<br>support@zakatapp.my · WhatsApp 011 6323 1701</div>
   </main>
 
@@ -192,6 +194,7 @@ button.save{height:44px;border:1px solid #0D4C99;border-radius:10px;background:#
         <div id="okStep3"><span class="num">3</span><span id="okStep3t"></span></div>
       </div>
     </div>
+    <p class="trust">Zakat dibayar terus kepada MAIPs melalui potongan gaji, Digital MAIPs atau kaunter MAIPs. Zakat App tidak menerima wang zakat dan tidak akan meminta sebarang bayaran.</p>
     <div class="foot">Ada maklumat yang salah?<br><span id="okFootT">Balas e-mel pengesahan</span> atau WhatsApp 011 6323 1701</div>
   </main>
 </div>
@@ -216,7 +219,7 @@ BANKS.forEach(function(b){var o=document.createElement("option");o.value=b[0];o.
 $("paidOn").max = new Date().toISOString().slice(0,10);
 
 var TEXT = {
-  bulanan: {h1:"Daftar Zakat Bulanan", z:"Zakat bulanan", zReg:"Penambahan zakat bulanan", amount:"Jumlah potongan zakat bulanan", amountReg:"Jumlah baharu potongan zakat bulanan", hint:"Seperti dalam sistem HR majikan.", s1:"Potongan zakat bulanan", s1e:"Sila muat naik bukti potongan zakat bulanan.", note:"", what:"Borang zakat bulanan telah diterima.", step3:"Rebat dibayar sekitar 1½ hingga 2 bulan selepas hari gaji. Penyata zakat dihantar ke e-mel setiap bulan."},
+  bulanan: {h1:"Daftar Zakat Bulanan", z:"Zakat bulanan", zReg:"Penambahan zakat bulanan", amount:"Jumlah potongan zakat bulanan", amountReg:"Jumlah baharu potongan zakat bulanan", hint:"Seperti dalam sistem HR majikan.", s1:"Potongan zakat bulanan", s1e:"Sila muat naik bukti potongan zakat bulanan.", note:"", what:"Borang zakat bulanan telah diterima.", step3:"Penyata zakat dihantar ke e-mel setiap bulan."},
   bonus: {h1:"Daftar Zakat Bonus 2027", z:"Zakat bonus", s1:"Potongan zakat bonus", s1e:"Sila muat naik bukti potongan zakat bonus.", note:"Slip gaji bonus: hantar selepas bonus dibayar di zakatapp.my/slipbonus. Tidak perlu sekarang.", what:"Borang zakat bonus telah diterima.", step3:"Selepas bonus dibayar, hantar slip gaji bonus di zakatapp.my/slipbonus."},
   tunai: {h1:"Daftar Zakat Tunai", z:"Zakat tunai", amount:"Jumlah zakat tunai yang dibayar", hint:"Seperti dalam slip bayaran.", s1:"Slip Bayaran (Digital MAIPs)", s1e:"Sila muat naik slip bayaran.", note:"", what:"Borang zakat tunai telah diterima.", step3:"Status dikemas kini apabila baucar bayaran MAIPs diterima."},
   kod00400: {proof:1, h1:"Hantar Bukti Kod 00400", s1:"Kod Sumbangan 00400 (Digital MAIPs)", s1e:"Sila muat naik tangkapan skrin Kod 00400.", note:"", what:"Bukti Kod Sumbangan 00400 telah diterima.", step3:"Rebat dan agihan zakat Tuan/Puan diproses melalui Amil CSM (Kod 00400)."},
