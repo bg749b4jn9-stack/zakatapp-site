@@ -342,12 +342,12 @@ $("f").addEventListener("submit", function(ev){
       $("okTitle").textContent = "Terima kasih, " + (/\bBINTI\b|\bBT\b|\bBTE\b/.test(v.name) ? "Puan " : /\bBIN\b|\bB\b/.test(v.name) ? "Tuan " : "") + v.name;
       $("okWhat").textContent = t.what; $("okStep3t").textContent = t.step3;
       $("okRef").textContent = res.j.ref; $("okEmail").textContent = v.email;
-      var rows = [["Jenis", t.h1.replace("Daftar ","")], ["Nama", v.name], ["No. MyKad", v.mykad.slice(0,6)+"-XX-XX"+v.mykad.slice(10)], ["E-mel", v.email]];
+      var rows = [["Jenis", t.h1.replace("Daftar ","")], ["Nama", v.name], ["No. MyKad", "XXXXXX-XX-"+v.mykad.replace(/\D/g,"").slice(-4)], ["E-mel", v.email]];
       if (kind==="bonus") rows.push(["Zakat bonus", v.percent+"% (eClaim)"]);
       else rows.push([kind==="tunai"?"Jumlah dibayar":"Potongan bulanan", "RM "+(+v.amount).toFixed(2)]);
       if (kind==="bulanan") rows.push(["Bulan mula", $("start").options[$("start").selectedIndex].text]);
       if (kind==="tunai") rows.push(["Tarikh bayaran", v.paidOn.split("-").reverse().join("/")]);
-      if (v.account) rows.push(["Akaun bank", (BANKS.filter(function(x){return x[0]===v.bank})[0]||[,v.bank])[1]+" ····"+v.account.slice(-4)]);
+      if (v.account) rows.push(["Akaun bank", (BANKS.filter(function(x){return x[0]===v.bank})[0]||[,v.bank])[1]+" "+new Array(Math.max(0,v.account.replace(/\D/g,"").length-4)+1).join("X")+v.account.replace(/\D/g,"").slice(-4)]);
       rows.push(["Tangkapan skrin", v.shots.length+" diterima"]);
       rows.push(["Dihantar", new Date().toLocaleString("ms-MY",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"})]);
       var sum=$("okSum"); sum.innerHTML="";
