@@ -18,7 +18,7 @@ a{color:#0D4C99}
 .wrap{max-width:520px;margin:0 auto}
 header{background:linear-gradient(180deg,#17356a,#122a55);color:#fff;padding:16px 0 18px}
 header .in{max-width:520px;margin:0 auto;padding:0 18px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:inherit;text-decoration:none}
+.brand{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
 .brand img{width:36px;height:36px;border-radius:9px}
 h1{margin:14px 0 0;font-size:24px;line-height:1.25}
 header p{margin:8px 0 0;color:rgba(255,255,255,.86);font-size:14px}
@@ -45,7 +45,7 @@ input.in:focus,select.in:focus{outline:2px solid #0D4C99;outline-offset:0;border
 .up .th{width:46px;height:60px;border-radius:6px;background:#dfe6ef center/cover no-repeat;flex:0 0 46px;display:flex;align-items:center;justify-content:center;color:#5b6472;font-size:11px;font-weight:700}
 .up .t{flex:1;min-width:0;font-size:13.5px}
 .up .t b{display:block}
-.up .t>span{color:#5b6472;font-size:12px;word-break:break-all}
+.up .t>span{color:#5b6472;font-size:12px;overflow-wrap:anywhere}
 .up label.btn{flex:0 0 auto;border:1px solid #0D4C99;color:#0D4C99;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
 .up.done label.btn{border-color:#c9d3e0;color:#1a1f29}
 .up input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
@@ -69,6 +69,8 @@ button.go:disabled{opacity:.6}
 .kind b{display:block;font-size:14.5px;color:#093466}
 .kind input{position:absolute;opacity:0;width:1px;height:1px}
 .kind.on{border:2px solid #0D4C99;background:#eef4fc;padding:9px 5px}
+.lbl2{font-size:12.5px;color:#5b6472;margin:12px 0 6px}
+.kinds.sm .kind{padding:8px 4px;font-size:12px}.kinds.sm .kind b{font-size:13.5px}.kinds.sm .kind.on{padding:7px 3px}
 .rm{display:flex;gap:8px;align-items:center}
 .rm b{font-size:15px}
 .opt2{font-size:12px;font-weight:400;color:#5b6472}
@@ -89,7 +91,7 @@ button.save{height:44px;border:1px solid #0D4C99;border-radius:10px;background:#
 <header><div class="in">
     <a class="brand" href="https://zakatapp.my/"><img src="data:image/png;base64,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" alt="">Zakat App</a>
     <h1 id="h1">Daftar Zakat</h1>
-    <p>Isi borang ini sekali sahaja. Kami akan semak dan hantar pengesahan ke e-mel Tuan/Puan.</p>
+    <p id="sub">Isi borang ini sekali sahaja. Kami akan semak dan hantar pengesahan ke e-mel Tuan/Puan.</p>
     <span class="chip" id="closeChip" hidden></span>
 </div></header>
 <div class="bar"></div>
@@ -100,35 +102,41 @@ button.save{height:44px;border:1px solid #0D4C99;border-radius:10px;background:#
       <div class="hp" aria-hidden="true"><label>Laman web <input name="website" tabindex="-1" autocomplete="off"></label></div>
 
       <div class="sec">
-        <h2><span class="num">1</span>Jenis zakat</h2>
+        <h2><span class="num">1</span>Pilih borang</h2>
         <div class="kinds" data-f="kind">
           <label class="kind" id="k_bulanan"><input type="radio" name="kind" value="bulanan"><b>Bulanan</b>Potongan gaji setiap bulan</label>
           <label class="kind" id="k_bonus"><input type="radio" name="kind" value="bonus"><b>Bonus</b>Potongan daripada bonus</label>
           <label class="kind" id="k_tunai"><input type="radio" name="kind" value="tunai"><b>Tunai</b>Bayar sendiri di Digital MAIPs</label>
         </div>
-        <div class="err" id="kindErr" style="display:none;color:#b3261e;font-size:12.5px">Sila pilih jenis zakat.</div>
+        <div class="lbl2">Hantar bukti sahaja</div>
+        <div class="kinds sm">
+          <label class="kind" id="k_kod00400"><input type="radio" name="kind" value="kod00400"><b>Kod 00400</b>Kod Sumbangan</label>
+          <label class="kind" id="k_kodamil"><input type="radio" name="kind" value="kodamil"><b>Kod Amil</b>Nama dan Kod Amil</label>
+          <label class="kind" id="k_slipbonus"><input type="radio" name="kind" value="slipbonus"><b>Slip gaji bonus</b>Selepas bonus dibayar</label>
+        </div>
+        <div class="err" id="kindErr" style="display:none;color:#b3261e;font-size:12.5px">Sila pilih borang.</div>
       </div>
 
       <div id="rest" hidden>
-      <div class="sec" style="margin-top:12px">
+      <div class="sec" style="margin-top:12px" id="whoSec">
         <h2><span class="num">2</span>Anda yang mana?</h2>
         <label class="opt on" id="optNew"><input type="radio" name="who" value="new" checked><span><b>Pembayar baharu</b><small>Bukan pembayar zakat bulanan kepada MAIPs</small></span></label>
         <label class="opt" id="optReg"><input type="radio" name="who" value="registered"><span><b>Pembayar sedia ada</b><small id="regSmall">Pembayar zakat bulanan kepada MAIPs</small></span></label>
       </div>
 
       <div class="sec" style="margin-top:12px">
-        <h2><span class="num">3</span>Maklumat diri</h2>
+        <h2><span class="num" id="meNum">3</span>Maklumat diri</h2>
         <div data-f="name"><label class="l" for="name">Nama Penuh (ikut MyKad)</label><input class="in" id="name" name="name" autocomplete="name" autocapitalize="characters" maxlength="120"><div class="err">Sila isi nama penuh.</div></div>
         <div data-f="mykad"><label class="l" for="mykad">No. MyKad</label><input class="in" id="mykad" name="mykad" inputmode="numeric" placeholder="800101-14-5191" maxlength="14"><div class="err">No. MyKad mesti 12 digit.</div></div>
         <div data-f="phone"><label class="l" for="phone">No. Telefon</label><input class="in" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" maxlength="20"><div class="err">Sila isi no. telefon bimbit yang betul.</div></div>
-        <div data-f="email"><label class="l" for="email">E-mel Rasmi</label><input class="in" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120"><div class="hint">Pengesahan dan penyata zakat dihantar ke e-mel ini.</div><div class="err">Sila isi e-mel yang betul.</div></div>
+        <div data-f="email"><label class="l" for="email">E-mel Rasmi</label><input class="in" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120"><div class="hint" id="emailHint">Pengesahan dan penyata zakat dihantar ke e-mel ini.</div><div class="err">Sila isi e-mel yang betul.</div></div>
         <div data-f="employer"><label class="l" for="employer">Majikan</label>
           <select class="in" id="employer" name="employer"><option value="">Pilih majikan</option><option value="TM">Telekom Malaysia (TM)</option><option value="PETRONAS">PETRONAS</option><option value="OTHER">Lain-lain</option></select>
           <div class="err">Sila pilih majikan.</div></div>
         <div data-f="employerOther" id="otherBox" hidden><label class="l" for="employerOther">Nama majikan</label><input class="in" id="employerOther" name="employerOther" maxlength="80"><div class="err">Sila isi nama majikan.</div></div>
       </div>
 
-      <div class="sec" style="margin-top:12px">
+      <div class="sec" style="margin-top:12px" id="zSec">
         <h2><span class="num">4</span><span id="zTitle">Zakat</span></h2>
         <div data-f="percent" class="kb kb-bonus"><label class="l" for="percent">Peratus zakat bonus dalam eClaim</label>
           <div class="rm"><input class="in" id="percent" name="percent" inputmode="numeric" maxlength="3" style="width:110px" placeholder="100"><b>%</b></div>
@@ -150,8 +158,8 @@ button.save{height:44px;border:1px solid #0D4C99;border-radius:10px;background:#
 
       <div class="sec" style="margin-top:12px">
         <h2><span class="num" id="shotNum">6</span>Bukti (gambar atau PDF)</h2>
-        <div data-f="shot1"><div class="up" id="up1"><div class="th" id="th1">1</div><div class="t"><b><span id="s1t">Bukti</span><button type="button" class="info" data-i="1" aria-label="Apa yang perlu dimuat naik">i</button></b><span id="fn1">Gambar atau PDF · belum dimuat naik</span></div><label class="btn" for="shot1" id="lb1">Pilih fail</label><input type="file" id="shot1" accept="image/*,application/pdf"></div><div class="err" id="s1e">Sila muat naik tangkapan skrin.</div><div class="ipanel" id="ip1" hidden><div id="ip1t"></div><img id="ip1img" alt="Contoh"></div></div>
-        <div data-f="shot2"><div class="up" id="up2"><div class="th" id="th2">2</div><div class="t"><b>Kod Sumbangan 00400<button type="button" class="info" data-i="2" aria-label="Apa yang perlu dimuat naik">i</button> <span class="opt2" id="s2opt" hidden>(tidak perlu jika sudah pernah hantar kepada kami)</span></b><span id="fn2">Gambar atau PDF · belum dimuat naik</span></div><label class="btn" for="shot2" id="lb2">Pilih fail</label><input type="file" id="shot2" accept="image/*,application/pdf"></div><div class="err">Sila muat naik tangkapan skrin Kod 00400.</div><div class="ipanel" id="ip2" hidden><div id="ip2t"></div><img id="ip2img" alt="Contoh"></div></div>
+        <div data-f="shot1"><div class="up" id="up1"><div class="th" id="th1">1</div><div class="t"><b><span id="s1t">Bukti</span><button type="button" class="info" data-i="1" aria-label="Apa yang perlu dimuat naik">i</button></b><span id="fn1">Gambar atau PDF · belum dimuat naik</span></div><label class="btn" for="shot1" id="lb1">Pilih fail</label><input type="file" id="shot1" accept="image/*,application/pdf"></div><div class="err" id="s1e">Sila muat naik tangkapan skrin.</div><div class="ipanel" id="ip1"><div id="ip1t"></div><img id="ip1img" alt="Contoh"></div></div>
+        <div data-f="shot2" id="shot2Box"><div class="up" id="up2"><div class="th" id="th2">2</div><div class="t"><b>Kod Sumbangan 00400<button type="button" class="info" data-i="2" aria-label="Apa yang perlu dimuat naik">i</button> <span class="opt2" id="s2opt" hidden>(tidak perlu jika sudah pernah hantar kepada kami)</span></b><span id="fn2">Gambar atau PDF · belum dimuat naik</span></div><label class="btn" for="shot2" id="lb2">Pilih fail</label><input type="file" id="shot2" accept="image/*,application/pdf"></div><div class="err">Sila muat naik tangkapan skrin Kod 00400.</div><div class="ipanel" id="ip2"><div id="ip2t"></div><img id="ip2img" alt="Contoh"></div></div>
         <div class="note" id="shotNote" hidden></div>
       </div>
 
@@ -180,11 +188,11 @@ button.save{height:44px;border:1px solid #0D4C99;border-radius:10px;background:#
       <b style="color:#093466">Apa seterusnya</b>
       <div class="steps">
         <div><span class="num">1</span><span>Kami semak maklumat dan tangkapan skrin.</span></div>
-        <div><span class="num">2</span><span>Pengesahan dihantar ke e-mel <b id="okEmail"></b></span></div>
+        <div><span class="num">2</span><span><span id="okStep2t">Pengesahan dihantar ke e-mel</span> <b id="okEmail"></b></span></div>
         <div id="okStep3"><span class="num">3</span><span id="okStep3t"></span></div>
       </div>
     </div>
-    <div class="foot">Ada maklumat yang salah?<br>Balas e-mel pengesahan atau WhatsApp 011 6323 1701</div>
+    <div class="foot">Ada maklumat yang salah?<br><span id="okFootT">Balas e-mel pengesahan</span> atau WhatsApp 011 6323 1701</div>
   </main>
 </div>
 <script>
@@ -209,22 +217,29 @@ $("paidOn").max = new Date().toISOString().slice(0,10);
 
 var TEXT = {
   bulanan: {h1:"Daftar Zakat Bulanan", z:"Zakat bulanan", zReg:"Penambahan zakat bulanan", amount:"Jumlah potongan zakat bulanan", amountReg:"Jumlah baharu potongan zakat bulanan", hint:"Seperti dalam sistem HR majikan.", s1:"Potongan zakat bulanan", s1e:"Sila muat naik bukti potongan zakat bulanan.", note:"", what:"Borang zakat bulanan telah diterima.", step3:"Rebat dibayar sekitar 1½ hingga 2 bulan selepas hari gaji. Penyata zakat dihantar ke e-mel setiap bulan."},
-  bonus: {h1:"Daftar Zakat Bonus 2027", z:"Zakat bonus", s1:"Potongan zakat bonus", s1e:"Sila muat naik bukti potongan zakat bonus.", note:"Slip gaji bonus: kami akan minta selepas bonus dibayar. Tidak perlu sekarang.", what:"Borang zakat bonus telah diterima.", step3:"Selepas bonus dibayar, kami akan minta slip gaji bonus."},
-  tunai: {h1:"Daftar Zakat Tunai", z:"Zakat tunai", amount:"Jumlah zakat tunai yang dibayar", hint:"Seperti dalam slip bayaran.", s1:"Slip Bayaran (Digital MAIPs)", s1e:"Sila muat naik slip bayaran.", note:"", what:"Borang zakat tunai telah diterima.", step3:"Status dikemas kini apabila baucar bayaran MAIPs diterima."}
+  bonus: {h1:"Daftar Zakat Bonus 2027", z:"Zakat bonus", s1:"Potongan zakat bonus", s1e:"Sila muat naik bukti potongan zakat bonus.", note:"Slip gaji bonus: hantar selepas bonus dibayar di zakatapp.my/slipbonus. Tidak perlu sekarang.", what:"Borang zakat bonus telah diterima.", step3:"Selepas bonus dibayar, hantar slip gaji bonus di zakatapp.my/slipbonus."},
+  tunai: {h1:"Daftar Zakat Tunai", z:"Zakat tunai", amount:"Jumlah zakat tunai yang dibayar", hint:"Seperti dalam slip bayaran.", s1:"Slip Bayaran (Digital MAIPs)", s1e:"Sila muat naik slip bayaran.", note:"", what:"Borang zakat tunai telah diterima.", step3:"Status dikemas kini apabila baucar bayaran MAIPs diterima."},
+  kod00400: {proof:1, h1:"Hantar Bukti Kod 00400", s1:"Kod Sumbangan 00400 (Digital MAIPs)", s1e:"Sila muat naik tangkapan skrin Kod 00400.", note:"", what:"Bukti Kod Sumbangan 00400 telah diterima.", step3:"Rebat dan agihan zakat Tuan/Puan diproses melalui Amil CSM (Kod 00400)."},
+  kodamil: {proof:1, h1:"Hantar Bukti Kod Amil", s1:"Paparan \"Terima kasih\" selepas hantar borang Kod Amil", s1e:"Sila muat naik tangkapan skrin paparan Terima kasih.", note:"", what:"Bukti kemas kini Nama Amil dan Kod Amil telah diterima.", step3:"Kami kemas kini rekod Tuan/Puan selepas semakan."},
+  slipbonus: {proof:1, emp:1, h1:"Hantar Slip Gaji Bonus", s1:"Slip gaji bonus", s1e:"Sila muat naik slip gaji bonus.", note:"Pastikan potongan Pusat Zakat Perlis jelas dalam slip.", what:"Slip gaji bonus telah diterima.", step3:"Jumlah zakat bonus dikemas kini dalam penyata zakat Tuan/Puan."}
 };
+var PROOF = function(k){ return !!(TEXT[k] && TEXT[k].proof); };
 
 var INFO = {
   bulanan: {TM:"Paparan pengesahan eClaim selepas tekan Hantar.", PETRONAS:"E-mel kelulusan myCareerX.", OTHER:"Paparan atau surat pengesahan potongan zakat daripada sistem HR majikan.", end:" Pastikan jelas: nama, Pusat Zakat Perlis, bulan mula dan jumlah potongan."},
   bonus: {TM:"Paparan eClaim Zakat - Special Payment selepas tekan Hantar.", PETRONAS:"E-mel kelulusan myCareerX untuk potongan zakat bonus.", OTHER:"Paparan atau surat pengesahan potongan zakat bonus daripada sistem HR majikan.", end:" Pastikan jelas: nama, Pusat Zakat Perlis, zakat bonus dan peratus potongan."},
   tunai: "Slip Bayaran (PDF) daripada Digital MAIPs: selepas bayar, di skrin Transaksi Berjaya, tekan Slip Bayaran. Pastikan jelas: nama, No. Pengenalan dan jumlah.",
+  kodamil: "Selepas hantar borang Kemas Kini Nama Amil dan Kod Amil, ambil tangkapan skrin paparan Terima kasih. Pastikan jelas paparan itu.",
+  slipbonus: "Slip gaji bulan bonus dibayar (contoh Mac 2027). Pastikan jelas: nama, bulan dan potongan Pusat Zakat Perlis.",
   kod: "Digital MAIPs: Tetapan > Profil Pengguna > Lihat Semua. Pastikan jelas: No. Kad Pengenalan, Nama dan Kod Sumbangan 00400."
 };
 function sysName(){ var e=$("employer").value; return e==="TM" ? "eClaim / sistem HR" : e==="PETRONAS" ? "myCareerX / sistem HR" : "sistem HR"; }
 function infoFill(){
   var e=$("employer").value, t=TEXT[kind], i=INFO[kind], emp = e==="TM"||e==="PETRONAS" ? e : "OTHER";
-  if (t && kind!=="tunai") { $("s1t").textContent = t.s1 + " (" + sysName() + ")"; if (t.amount) $("amountHint").textContent = "Seperti dalam " + sysName().replace(" / "," atau ") + " majikan."; }
+  if (t && (kind==="bulanan"||kind==="bonus")) { $("s1t").textContent = t.s1 + " (" + sysName() + ")"; if (t.amount) $("amountHint").textContent = "Seperti dalam " + sysName().replace(" / "," atau ") + " majikan."; }
+  if (kind==="kod00400") i = INFO.kod;
   $("ip1t").textContent = !i ? "" : typeof i==="string" ? i : i[emp] + i.end;
-  var img = kind==="tunai" ? IMG.slip : emp==="PETRONAS" ? IMG.mycareerx : emp==="TM" ? (kind==="bonus" ? IMG.bonus : IMG.eclaim) : "";
+  var img = kind==="tunai" ? IMG.slip : kind==="kod00400" ? IMG.kod : PROOF(kind) ? "" : emp==="PETRONAS" ? IMG.mycareerx : emp==="TM" ? (kind==="bonus" ? IMG.bonus : IMG.eclaim) : "";
   $("ip1img").hidden = !img; if (img) $("ip1img").src = img;
   $("ip2t").textContent = INFO.kod; $("ip2img").src = IMG.kod;
 }
@@ -232,11 +247,19 @@ document.querySelectorAll("button.info").forEach(function(b){ b.addEventListener
 var kind = "", who = "new";
 function show(){
   var t = TEXT[kind]; if (!t) return;
-  ["bulanan","bonus","tunai"].forEach(function(k){ $("k_"+k).classList.toggle("on",k===kind); });
+  Object.keys(TEXT).forEach(function(k){ $("k_"+k).classList.toggle("on",k===kind); });
+  var pf = PROOF(kind);
+  $("whoSec").hidden = pf; $("zSec").hidden = pf; $("bankSec").hidden = pf; $("shot2Box").hidden = pf;
+  document.querySelector('[data-f="employer"]').hidden = pf && !t.emp;
+  if (pf && !t.emp) $("otherBox").hidden = true; else $("otherBox").hidden = $("employer").value!=="OTHER";
+  $("meNum").textContent = pf ? "2" : "3"; $("shotNum").textContent = pf ? "3" : "6";
   $("rest").hidden = false;
-  $("h1").textContent = t.h1;
-  document.title = t.h1 + " - Zakat App";
-  var reg = who==="registered";
+  var reg = !pf && who==="registered";
+  var h1 = reg && kind==="bulanan" ? "Penambahan Zakat Bulanan" : t.h1;
+  $("h1").textContent = h1;
+  document.title = h1 + " - Zakat App";
+  $("emailHint").textContent = pf ? "Salinan bukti yang diterima dihantar ke e-mel ini." : "Pengesahan dan penyata zakat dihantar ke e-mel ini.";
+  $("sub").textContent = pf ? "Muat naik bukti di bawah. Kami akan semak dan kemas kini rekod Tuan/Puan." : "Isi borang ini sekali sahaja. Kami akan semak dan hantar pengesahan ke e-mel Tuan/Puan.";
   $("zTitle").textContent = reg && t.zReg ? t.zReg : t.z;
   document.querySelectorAll(".kb").forEach(function(el){ el.hidden = !el.classList.contains("kb-"+kind); });
   if (t.amount) { $("amountLabel").textContent = reg && t.amountReg ? t.amountReg : t.amount; $("amountHint").textContent = t.hint; }
@@ -250,6 +273,7 @@ function show(){
 }
 document.querySelectorAll('input[name=kind]').forEach(function(r){r.addEventListener("change",function(){ kind=r.value; $("kindErr").style.display="none"; show(); })});
 document.querySelectorAll('input[name=who]').forEach(function(r){r.addEventListener("change",function(){ who=r.value; show(); })});
+if (PRESET==="tambah") { PRESET = "bulanan"; who = "registered"; document.querySelector('input[name=who][value=registered]').checked = true; }
 if (TEXT[PRESET]) { kind = PRESET; document.querySelector('input[name=kind][value='+PRESET+']').checked = true; show(); }
 $("employer").addEventListener("change",function(){ $("otherBox").hidden = this.value!=="OTHER"; infoFill(); });
 $("mykad").addEventListener("input",function(){ var d=this.value.replace(/\D/g,"").slice(0,12); this.value = d.length>8 ? d.slice(0,6)+"-"+d.slice(6,8)+"-"+d.slice(8) : d.length>6 ? d.slice(0,6)+"-"+d.slice(6) : d; });
@@ -301,20 +325,21 @@ function validate(v){
   if (!/^\d{12}$/.test(d) || mm<1 || mm>12 || dd<1 || dd>31) bads.push(["mykad"]);
   if (!/^(\+?6?01)\d{8,9}$/.test(v.phone)) bads.push(["phone"]);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) bads.push(["email"]);
-  if (!v.employer) bads.push(["employer"]);
-  if (v.employer==="OTHER" && v.employerOther.length<2) bads.push(["employerOther"]);
+  var pf = PROOF(v.kind), needEmp = !pf || TEXT[v.kind].emp;
+  if (needEmp && !v.employer) bads.push(["employer"]);
+  if (needEmp && v.employer==="OTHER" && v.employerOther.length<2) bads.push(["employerOther"]);
   if (v.kind==="bonus" && (!/^\d{1,3}$/.test(v.percent) || +v.percent<1 || +v.percent>100)) bads.push(["percent"]);
-  if (v.kind!=="bonus" && !(/^\d{1,6}(\.\d{1,2})?$/.test(v.amount) && +v.amount>0)) bads.push(["amount"]);
+  if ((v.kind==="bulanan"||v.kind==="tunai") && !(/^\d{1,6}(\.\d{1,2})?$/.test(v.amount) && +v.amount>0)) bads.push(["amount"]);
   if (v.kind==="bulanan" && !v.start) bads.push(["start"]);
   if (v.kind==="tunai" && !/^\d{4}-\d{2}-\d{2}$/.test(v.paidOn)) bads.push(["paidOn"]);
-  if (v.who==="new" || v.bank || v.account) {
+  if (!pf && (v.who==="new" || v.bank || v.account)) {
     if (!v.bank) bads.push(["bank"]);
     var b = BANKS.filter(function(x){return x[0]===v.bank})[0];
     if (!/^\d{6,20}$/.test(v.account)) bads.push(["account","Sila isi no. akaun (nombor sahaja)."]);
     else if (b && b[2] && v.account.length!==b[2]) bads.push(["account","No. akaun "+b[1]+" mesti "+b[2]+" digit (sekarang "+v.account.length+")."]);
   }
   if (!shots[1]) bads.push(["shot1"]);
-  if (!shots[2] && v.who!=="registered") bads.push(["shot2"]);
+  if (!pf && !shots[2] && v.who!=="registered") bads.push(["shot2"]);
   if (!v.consent) bads.push(["consent"]);
   return bads;
 }
@@ -325,14 +350,14 @@ $("f").addEventListener("submit", function(ev){
   var al=$("alert"); al.style.display="none";
   if (!kind) { $("kindErr").style.display="block"; window.scrollTo(0,0); return; }
   var g=function(id){return ($(id).value||"").trim()};
-  var v = {kind:kind, who:who, name:g("name").replace(/\s+/g," ").toUpperCase(), mykad:g("mykad").replace(/\D/g,""), phone:g("phone").replace(/[\s-]/g,""), email:g("email").toLowerCase(), employer:g("employer"), employerOther:g("employerOther"),
-    percent:kind==="bonus"?g("percent"):"", amount:kind!=="bonus"?g("amount").replace(/[^\d.]/g,""):"", start:kind==="bulanan"?g("start"):"", paidOn:kind==="tunai"?g("paidOn"):"",
-    bank:g("bank"), account:g("account").replace(/\D/g,""), consent:$("consent").checked, website:document.querySelector('input[name=website]').value, ts:tsToken};
+  var pfk = PROOF(kind), v = {kind:kind, who:pfk?"new":who, name:g("name").replace(/\s+/g," ").toUpperCase(), mykad:g("mykad").replace(/\D/g,""), phone:g("phone").replace(/[\s-]/g,""), email:g("email").toLowerCase(), employer:(!pfk||TEXT[kind].emp)?g("employer"):"", employerOther:(!pfk||TEXT[kind].emp)&&g("employer")==="OTHER"?g("employerOther"):"",
+    percent:kind==="bonus"?g("percent"):"", amount:(kind==="bulanan"||kind==="tunai")?g("amount").replace(/[^\d.]/g,""):"", start:kind==="bulanan"?g("start"):"", paidOn:kind==="tunai"?g("paidOn"):"",
+    bank:pfk?"":g("bank"), account:pfk?"":g("account").replace(/\D/g,""), consent:$("consent").checked, website:document.querySelector('input[name=website]').value, ts:tsToken};
   var bads = validate(v);
   document.querySelectorAll(".bad").forEach(function(e){e.classList.remove("bad")});
   if (bads.length) { bads.forEach(function(b){bad(b[0],b[1])}); var first=document.querySelector(".bad"); if(first) first.scrollIntoView({behavior:"smooth",block:"center"}); return; }
   if (SITEKEY && SITEKEY.indexOf("%%") < 0 && !tsToken) { al.textContent = "Sila tunggu semakan keselamatan di atas butang Hantar selesai."; al.style.display="block"; return; }
-  v.shots = shots[2] ? [shots[1], shots[2]] : [shots[1]];
+  v.shots = shots[2] && !pfk ? [shots[1], shots[2]] : [shots[1]];
   var btn=$("go"); btn.disabled=true; btn.textContent="Menghantar…";
   fetch(API + "/api/daftar", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(v)})
     .then(function(r){ return r.json().catch(function(){return {}}).then(function(j){ return {ok:r.ok, j:j}; }); })
@@ -340,11 +365,12 @@ $("f").addEventListener("submit", function(ev){
       if (!res.ok || !res.j.ref) throw new Error(res.j.error || "Borang tidak dapat dihantar. Sila cuba lagi.");
       var t = TEXT[kind];
       $("okTitle").textContent = "Terima kasih, " + (/\bBINTI\b|\bBT\b|\bBTE\b/.test(v.name) ? "Puan " : /\bBIN\b|\bB\b/.test(v.name) ? "Tuan " : "") + v.name;
-      $("okWhat").textContent = t.what; $("okStep3t").textContent = t.step3;
-      $("okRef").textContent = res.j.ref; $("okEmail").textContent = v.email;
-      var rows = [["Jenis", t.h1.replace("Daftar ","")], ["Nama", v.name], ["No. MyKad", "XXXXXX-XX-"+v.mykad.replace(/\D/g,"").slice(-4)], ["E-mel", v.email]];
+      $("okWhat").textContent = t.what;
+      var regNow = !pfk && who==="registered"; if (kind==="bulanan" && regNow) $("okWhat").textContent = "Borang penambahan zakat bulanan telah diterima."; $("okStep3t").textContent = t.step3;
+      $("okRef").textContent = res.j.ref; $("okStep2t").textContent = pfk ? "Salinan bukti dihantar ke e-mel" : "Pengesahan dihantar ke e-mel"; $("okFootT").textContent = pfk ? "Balas e-mel salinan" : "Balas e-mel pengesahan"; $("okEmail").textContent = v.email;
+      var rows = [["Jenis", regNow && kind==="bulanan" ? "Penambahan Zakat Bulanan" : t.h1.replace("Daftar ","").replace("Hantar ","")], ["Nama", v.name], ["No. MyKad", "XXXXXX-XX-"+v.mykad.replace(/\D/g,"").slice(-4)], ["E-mel", v.email]];
       if (kind==="bonus") rows.push(["Zakat bonus", v.percent+"% (eClaim)"]);
-      else rows.push([kind==="tunai"?"Jumlah dibayar":"Potongan bulanan", "RM "+(+v.amount).toFixed(2)]);
+      else if (!pfk) rows.push([kind==="tunai"?"Jumlah dibayar":"Potongan bulanan", "RM "+(+v.amount).toFixed(2)]);
       if (kind==="bulanan") rows.push(["Bulan mula", $("start").options[$("start").selectedIndex].text]);
       if (kind==="tunai") rows.push(["Tarikh bayaran", v.paidOn.split("-").reverse().join("/")]);
       if (v.account) rows.push(["Akaun bank", (BANKS.filter(function(x){return x[0]===v.bank})[0]||[,v.bank])[1]+" "+new Array(Math.max(0,v.account.replace(/\D/g,"").length-4)+1).join("X")+v.account.replace(/\D/g,"").slice(-4)]);
