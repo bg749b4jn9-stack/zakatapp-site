@@ -80,6 +80,7 @@ button.go:disabled{opacity:.6}
 button.info{width:22px;height:22px;border-radius:11px;border:1.5px solid #0D4C99;background:#fff;color:#0D4C99;font:italic 700 13px Georgia,serif;cursor:pointer;padding:0;margin-left:6px;vertical-align:1px}
 .ipanel{background:#eef4fc;border-radius:10px;padding:10px;font-size:13px;color:#1a1f29;margin-top:8px}
 .ipanel img{width:100%;border-radius:8px;margin-top:8px;display:block}
+.rec{background:#f4f7fb;border:1px solid #e3e8ef}.rec div:last-of-type{border-bottom:0}
 .sum{background:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px;width:100%;text-align:left}
 .sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid #eef1f5}
 .sum div:last-child{border-bottom:0}
@@ -117,7 +118,14 @@ button.save{height:44px;border:1px solid #0D4C99;border-radius:10px;background:#
       <div class="alert" id="gAlert2" role="alert"></div>
       <button class="go" type="button" id="gOpen">Buka borang</button>
       <div class="glinks"><button type="button" class="lnk" id="gAgain">Hantar semula kod</button> · <button type="button" class="lnk" id="gChange">Tukar e-mel</button></div>
-      <div class="hint">Tiada e-mel dalam 5 minit? Semak folder Spam atau Junk. Jika masih tiada, e-mel support@zakatapp.my atau WhatsApp 011 6323 1701.</div>
+      <div class="hint">Tiada kod dalam 5 minit? E-mel ini mungkin belum didaftarkan dengan kami. Semak folder Spam, atau e-mel support@zakatapp.my atau WhatsApp 011 6323 1701.</div>
+    </div>
+    <div class="sec" id="gStep3" hidden>
+      <h2>Sahkan rekod</h2>
+      <p class="gp">✓ E-mel disahkan. Masukkan 4 digit akhir No. MyKad Tuan/Puan.</p>
+      <div data-f="gIc4"><input class="in gcode" id="gIc4" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="4 digit akhir No. MyKad"><div class="err">Sila isi 4 digit akhir No. MyKad.</div></div>
+      <div class="alert" id="gAlert3" role="alert"></div>
+      <button class="go" type="button" id="gIc4Go">Teruskan</button>
     </div>
     <p class="trust">Zakat dibayar terus kepada MAIPs melalui potongan gaji, Digital MAIPs atau kaunter MAIPs. Zakat App tidak menerima wang zakat dan tidak akan meminta sebarang bayaran.</p>
     <div class="foot">Ada masalah?<br>support@zakatapp.my · WhatsApp 011 6323 1701</div>
@@ -163,7 +171,7 @@ function loadForm(){
     .catch(function(e){ $("loading").hidden = true; $("loadErr").hidden = false; $("loadErrT").textContent = e.message; if (e.again) { ZA.SESS = null; startGate(); } });
 }
 function gAlert(n, msg){ var a=$("gAlert"+n); a.textContent=msg||""; a.style.display=msg?"block":"none"; }
-function gStep(n){ $("gStep1").hidden = n!==1; $("gStep2").hidden = n!==2; if (n===2) setTimeout(function(){ $("gCode").focus(); }, 50); }
+function gStep(n){ $("gStep1").hidden = n!==1; $("gStep2").hidden = n!==2; $("gStep3").hidden = n!==3; if (n>1) setTimeout(function(){ $(n===2 ? "gCode" : "gIc4").focus(); }, 50); }
 function sendCode(){
   var em = ($("gEmail").value||"").trim().toLowerCase(); gAlert(1,""); gAlert(2,"");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { bad("gEmail"); return; }
@@ -179,9 +187,19 @@ function openForm(){
   if (c.length!==6) { bad("gCode"); return; }
   var b=$("gOpen"); b.disabled=true; b.textContent="Menyemak…";
   post("/api/verify", {email:$("gTo").textContent, code:c})
-    .then(function(j){ ZA.SESS = {token:j.token, email:j.email, known:!!j.known, bank:!!j.bank, emp:j.emp||"OTHER"}; loadForm(); })
+    .then(function(j){ ZA.SESS = {token:j.token, email:j.email, known:!!j.known, bank:!!j.bank, emp:j.emp||"OTHER"}; if (j.needIc4) { $("gIc4").value=""; gAlert(3,""); gStep(3); } else loadForm(); })
     .catch(function(e){ gAlert(2, e.message); })
     .then(function(){ b.disabled=false; b.textContent="Buka borang"; });
+}
+// Known payer: last 4 MyKad checked by the server, then the masked summary of the record.
+function checkIc4(){
+  var d = ($("gIc4").value||"").replace(/\D/g,""); gAlert(3,"");
+  if (d.length!==4) { bad("gIc4"); return; }
+  var b=$("gIc4Go"); b.disabled=true; b.textContent="Menyemak…";
+  post("/api/ic4", {token:ZA.SESS.token, ic4:d})
+    .then(function(j){ var S=ZA.SESS; S.ic4=d; S.bank=!!j.bank; S.emp=j.emp||"OTHER"; S.prof={name:j.name||"", account:j.account||""}; loadForm(); })
+    .catch(function(e){ gAlert(3, e.message); if (e.again) { ZA.SESS=null; setTimeout(function(){ gStep(1); gAlert(1, e.message); }, 1500); } })
+    .then(function(){ b.disabled=false; b.textContent="Teruskan"; });
 }
 var wired = false;
 function startGate(){
@@ -197,6 +215,9 @@ function startGate(){
   $("gCode").addEventListener("input", function(){ this.value=this.value.replace(/\D/g,"").slice(0,6); clearBad("gCode"); });
   $("gAgain").addEventListener("click", function(){ $("gEmail").value = $("gTo").textContent; gStep(1); gAlert(1,"Tekan Hantar kod untuk kod baharu."); });
   $("gChange").addEventListener("click", function(){ gStep(1); });
+  $("gIc4Go").addEventListener("click", checkIc4);
+  $("gIc4").addEventListener("keydown", function(e){ if (e.key==="Enter") { e.preventDefault(); checkIc4(); } });
+  $("gIc4").addEventListener("input", function(){ this.value=this.value.replace(/\D/g,"").slice(0,4); clearBad("gIc4"); });
   startTs("#tsG");
 }
 $("loadAgain").addEventListener("click", function(){ location.reload(); });
