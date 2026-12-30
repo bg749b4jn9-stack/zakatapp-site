@@ -242,7 +242,7 @@ function infoFill(){
   $("pctHint").textContent = "Seperti yang Tuan/Puan pilih dalam " + sysShort() + ". Jumlah sebenar kami ambil daripada slip gaji bonus nanti.";
   $("startHint").textContent = "Seperti dalam " + sysShort() + ". Biasanya bulan hadapan.";
   $("ip1t").textContent = !i ? "" : typeof i==="string" ? i : i[emp] + i.end;
-  var img = kind==="tunai" ? IMG.slip : kind==="kod00400" ? IMG.kod : kind==="kodamil" ? IMG.amil : kind==="slipbonus" ? (emp==="TM" ? IMG.slipgaji : "") : PROOF(kind) ? "" : emp==="PETRONAS" ? IMG.mycareerx : emp==="TM" ? (kind==="bonus" ? IMG.bonus : IMG.eclaim) : "";
+  var img = kind==="tunai" ? IMG.slip : kind==="kod00400" ? IMG.kod : kind==="kodamil" ? IMG.amil : kind==="slipbonus" ? IMG.slipgaji : PROOF(kind) ? "" : emp==="PETRONAS" ? IMG.mycareerx : emp==="TM" ? (kind==="bonus" ? IMG.bonus : IMG.eclaim) : "";
   $("ip1img").hidden = !img; if (img) $("ip1img").src = img;
   $("ip2t").textContent = INFO.kod; $("ip2img").src = IMG.kod;
 }
